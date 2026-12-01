@@ -58,6 +58,8 @@ CinemaTicketSystem
 ├── docs
 │   ├── schema-contract.md
 │   ├── schema-review-v1.1.md
+│   ├── booking-service-design.md
+│   ├── week2-a-review-request.md
 │   ├── week2-b-delivery.md
 │   ├── er-diagram-v1.png
 │   ├── week1-handoff.md
@@ -86,6 +88,8 @@ CinemaTicketSystem
 
 - `docs/schema-contract.md`：A 与 B 共同遵守的数据库接口约定 v1.1。
 - `docs/schema-review-v1.1.md`：A 分支变更、联合审查修正和 MySQL 8.4 验收记录。
+- `docs/booking-service-design.md`：第三周购票事务、并发锁座和回滚方案的第二周设计稿。
+- `docs/week2-a-review-request.md`：交给 A 的第二周最终审核清单和建议回复格式。
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
@@ -190,9 +194,10 @@ mvn clean compile exec:java
 - [x] A 完成关系模式、规范化分析、完整测试数据和 8 条课程查询，并经 A/B 联合审查定稿为 v1.1。
 - [x] B 完成 `User`、`Movie`、`Hall`、`Seat`、`Screening` 实体和数据库状态枚举。
 - [x] B 完成 `UserDAO`、`MovieDAO`、`HallDAO`、`SeatDAO`、`ScreeningDAO` 和场次座位初始化 DAO。
-- [x] B 完成电影列表、按日期查询场次、查询可售座位、管理员新增电影和新增场次命令行功能。
+- [x] B 完成电影列表、按日期查询场次、场次详情、可售座位、管理员新增及状态维护命令行功能。
 - [x] 新增场次会在一个事务中完成冲突检查、场次插入和全部启用座位初始化。
 - [x] MySQL 8.4 集成测试覆盖正常路径、空结果、唯一约束、外键失败、时间冲突和可售座位。
+- [x] 完成 `BookingService` 事务边界、条件锁座、回滚、死锁重试和并发测试方案设计。
 - [ ] 完整的购票、支付、退票与并发锁座留到后续周次实现。
 
 ### 成员 A
