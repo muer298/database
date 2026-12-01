@@ -60,6 +60,7 @@ CinemaTicketSystem
 │   ├── schema-review-v1.1.md
 │   ├── booking-service-design.md
 │   ├── week2-a-review-request.md
+│   ├── week2-a-review-result.md
 │   ├── week2-b-delivery.md
 │   ├── er-diagram-v1.png
 │   ├── week1-handoff.md
@@ -90,6 +91,7 @@ CinemaTicketSystem
 - `docs/schema-review-v1.1.md`：A 分支变更、联合审查修正和 MySQL 8.4 验收记录。
 - `docs/booking-service-design.md`：第三周购票事务、并发锁座和回滚方案的第二周设计稿。
 - `docs/week2-a-review-request.md`：交给 A 的第二周最终审核清单和建议回复格式。
+- `docs/week2-a-review-result.md`：A 的审核结论、正式状态流转规则和 B 的收尾结果。
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
@@ -198,6 +200,7 @@ mvn clean compile exec:java
 - [x] 新增场次会在一个事务中完成冲突检查、场次插入和全部启用座位初始化。
 - [x] MySQL 8.4 集成测试覆盖正常路径、空结果、唯一约束、外键失败、时间冲突和可售座位。
 - [x] 完成 `BookingService` 事务边界、条件锁座、回滚、死锁重试和并发测试方案设计。
+- [x] 按 A 审核意见完成电影、场次状态流转白名单及并发条件更新校验。
 - [ ] 完整的购票、支付、退票与并发锁座留到后续周次实现。
 
 ### 成员 A
