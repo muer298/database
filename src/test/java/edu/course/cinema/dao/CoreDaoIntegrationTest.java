@@ -10,6 +10,7 @@ import edu.course.cinema.model.ScreeningStatus;
 import edu.course.cinema.model.User;
 import edu.course.cinema.model.UserRole;
 import edu.course.cinema.service.ScreeningService;
+import edu.course.cinema.service.MovieService;
 import edu.course.cinema.util.DBUtil;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,8 +40,10 @@ class CoreDaoIntegrationTest {
     void removePreviousTestRows() throws Exception {
         String[] cleanupSql = {
                 "DELETE FROM seat_occupancies WHERE screening_id IN "
-                        + "(SELECT screening_id FROM screenings WHERE start_time='2099-02-01 07:00:00')",
-                "DELETE FROM screenings WHERE start_time='2099-02-01 07:00:00'",
+                        + "(SELECT screening_id FROM screenings WHERE start_time IN "
+                        + "('2099-02-01 07:00:00','2099-02-01 13:00:00'))",
+                "DELETE FROM screenings WHERE start_time IN "
+                        + "('2099-02-01 07:00:00','2099-02-01 13:00:00')",
                 "DELETE FROM movies WHERE title='DAO集成测试电影' AND release_date='2099-01-01'",
                 "DELETE FROM users WHERE username='dao_test_user'",
                 "DELETE FROM halls WHERE hall_name='DAO测试厅'"
@@ -68,11 +71,21 @@ class CoreDaoIntegrationTest {
             assertEquals("DAO集成测试电影", dao.findById(connection, id).orElseThrow().title());
             Movie updated = new Movie(id, movie.title(), "修改后的导演", movie.actors(), movie.genre(),
                     movie.durationMinutes(), movie.releaseDate(), movie.basePrice(), movie.synopsis(),
-                    movie.posterUrl(), MovieStatus.SHOWING);
+                    movie.posterUrl(), MovieStatus.UPCOMING);
             assertTrue(dao.update(connection, updated));
             assertEquals("修改后的导演", dao.findById(connection, id).orElseThrow().director());
-            assertTrue(dao.updateStatus(connection, id, MovieStatus.OFFLINE));
+
+            MovieService service = new MovieService();
+            assertTrue(service.changeStatus(id, MovieStatus.OFFLINE));
             assertEquals(MovieStatus.OFFLINE, dao.findById(connection, id).orElseThrow().showingStatus());
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.changeStatus(id, MovieStatus.UPCOMING));
+            assertTrue(service.changeStatus(id, MovieStatus.SHOWING));
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.changeStatus(id, MovieStatus.UPCOMING));
+            assertTrue(service.changeStatus(id, MovieStatus.OFFLINE));
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.changeStatus(id, MovieStatus.OFFLINE));
             assertThrows(SQLException.class, () -> dao.create(connection, movie));
         }
     }
@@ -126,20 +139,35 @@ class CoreDaoIntegrationTest {
         Screening valid = new Screening(0, 1, 1,
                 LocalDateTime.of(2099, 2, 1, 7, 0),
                 LocalDateTime.of(2099, 2, 1, 9, 0),
-                "ORIGINAL", "CHINESE", new BigDecimal("30.00"), ScreeningStatus.SELLING);
-        long screeningId = new ScreeningService().schedule(valid);
+                "ORIGINAL", "CHINESE", new BigDecimal("30.00"), ScreeningStatus.SCHEDULED);
+        ScreeningService service = new ScreeningService();
+        long screeningId = service.schedule(valid);
         try (Connection connection = DBUtil.getConnection()) {
             assertEquals(10, new SeatDAO().listAvailableByScreening(connection, screeningId).size());
             ScreeningDAO dao = new ScreeningDAO();
-            assertTrue(dao.updateStatus(connection, screeningId, ScreeningStatus.CANCELLED));
-            assertEquals(ScreeningStatus.CANCELLED,
+            assertTrue(service.changeStatus(screeningId, ScreeningStatus.SELLING));
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.changeStatus(screeningId, ScreeningStatus.SCHEDULED));
+            assertTrue(service.changeStatus(screeningId, ScreeningStatus.ENDED));
+            assertEquals(ScreeningStatus.ENDED,
                     dao.findById(connection, screeningId).orElseThrow().status());
+            assertThrows(IllegalArgumentException.class,
+                    () -> service.changeStatus(screeningId, ScreeningStatus.CANCELLED));
         }
+
+        Screening cancelCandidate = new Screening(0, 1, 1,
+                LocalDateTime.of(2099, 2, 1, 13, 0),
+                LocalDateTime.of(2099, 2, 1, 15, 0),
+                "ORIGINAL", "CHINESE", new BigDecimal("30.00"), ScreeningStatus.SCHEDULED);
+        long cancelledId = service.schedule(cancelCandidate);
+        assertTrue(service.changeStatus(cancelledId, ScreeningStatus.CANCELLED));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.changeStatus(cancelledId, ScreeningStatus.SELLING));
 
         Screening invalid = new Screening(0, 999_999, 1,
                 LocalDateTime.of(2099, 2, 1, 10, 0),
                 LocalDateTime.of(2099, 2, 1, 12, 0),
                 "ORIGINAL", "CHINESE", new BigDecimal("30.00"), ScreeningStatus.SELLING);
-        assertThrows(SQLException.class, () -> new ScreeningService().schedule(invalid));
+        assertThrows(SQLException.class, () -> service.schedule(invalid));
     }
 }

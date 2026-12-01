@@ -43,12 +43,16 @@ v1.1 变更（成员 A 提出，经 A/B 联合审查确认）：`movies.release_
 - `SHOWING`：上映中。
 - `OFFLINE`：已下映。
 
+允许的完整流转为 `UPCOMING → SHOWING`、`UPCOMING → OFFLINE`、`SHOWING → OFFLINE`、`OFFLINE → SHOWING`。任何状态都不得回到 `UPCOMING`；相同状态不构成一次有效变更。
+
 ### 3.3 场次
 
 - `SCHEDULED`：已排片，尚未开放售票。
 - `SELLING`：允许购票。
 - `ENDED`：已结束。
 - `CANCELLED`：已取消，不允许购票。
+
+允许的完整流转为 `SCHEDULED → SELLING`、`SCHEDULED → CANCELLED`、`SELLING → CANCELLED`、`SELLING → ENDED`。`ENDED`、`CANCELLED` 为终态；禁止 `SELLING → SCHEDULED` 及相同状态变更。
 
 ### 3.4 订单
 

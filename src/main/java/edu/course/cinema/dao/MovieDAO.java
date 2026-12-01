@@ -80,6 +80,17 @@ public class MovieDAO {
         }
     }
 
+    public boolean updateStatusIfCurrent(Connection connection, long id, MovieStatus current,
+                                         MovieStatus target) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "UPDATE movies SET showing_status=? WHERE movie_id=? AND showing_status=?")) {
+            statement.setString(1, target.name());
+            statement.setLong(2, id);
+            statement.setString(3, current.name());
+            return statement.executeUpdate() == 1;
+        }
+    }
+
     private void bind(PreparedStatement statement, Movie movie) throws SQLException {
         statement.setString(1, movie.title());
         statement.setString(2, movie.director());

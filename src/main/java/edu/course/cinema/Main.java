@@ -8,6 +8,7 @@ import edu.course.cinema.model.MovieStatus;
 import edu.course.cinema.model.Screening;
 import edu.course.cinema.model.ScreeningStatus;
 import edu.course.cinema.model.Seat;
+import edu.course.cinema.service.MovieService;
 import edu.course.cinema.service.ScreeningService;
 import edu.course.cinema.util.DBUtil;
 
@@ -27,6 +28,8 @@ public final class Main {
     private static final MovieDAO MOVIES = new MovieDAO();
     private static final ScreeningDAO SCREENINGS = new ScreeningDAO();
     private static final SeatDAO SEATS = new SeatDAO();
+    private static final MovieService MOVIE_SERVICE = new MovieService();
+    private static final ScreeningService SCREENING_SERVICE = new ScreeningService();
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private Main() { }
@@ -170,10 +173,8 @@ public final class Main {
     private static void updateMovieStatus(Scanner scanner) throws SQLException {
         long id = readLong(scanner, "电影 ID：");
         MovieStatus status = readEnum(scanner, "新状态（UPCOMING/SHOWING/OFFLINE）：", MovieStatus.class);
-        try (Connection connection = DBUtil.getConnection()) {
-            System.out.println(MOVIES.updateStatus(connection, id, status)
-                    ? "电影状态修改成功。" : "电影不存在。");
-        }
+        System.out.println(MOVIE_SERVICE.changeStatus(id, status)
+                ? "电影状态修改成功。" : "电影不存在。");
     }
 
     private static void addScreening(Scanner scanner) throws SQLException {
@@ -184,7 +185,7 @@ public final class Main {
         BigDecimal price = readMoney(scanner, "场次票价：");
         Screening screening = new Screening(0, movieId, hallId, start, end,
                 "ORIGINAL", "CHINESE", price, ScreeningStatus.SELLING);
-        long id = new ScreeningService().schedule(screening);
+        long id = SCREENING_SERVICE.schedule(screening);
         System.out.println("新增场次并初始化座位成功，ID=" + id);
     }
 
@@ -192,10 +193,8 @@ public final class Main {
         long id = readLong(scanner, "场次 ID：");
         ScreeningStatus status = readEnum(scanner,
                 "新状态（SCHEDULED/SELLING/ENDED/CANCELLED）：", ScreeningStatus.class);
-        try (Connection connection = DBUtil.getConnection()) {
-            System.out.println(SCREENINGS.updateStatus(connection, id, status)
-                    ? "场次状态修改成功。" : "场次不存在。");
-        }
+        System.out.println(SCREENING_SERVICE.changeStatus(id, status)
+                ? "场次状态修改成功。" : "场次不存在。");
     }
 
     private static long readLong(Scanner scanner, String prompt) {
