@@ -111,9 +111,9 @@ v1.1 变更（成员 A 提出，经 A/B 联合审查确认）：`movies.release_
 | `HallDAO` | `create`、`findById`、`list` |
 | `ScreeningDAO` | `create`、`findById`、`listByMovieAndDate`、`hasTimeConflict` |
 | `SeatDAO` | `listByHall`、`listAvailableByScreening` |
-| `OrderDAO` | `insert`、`findByUser`、`findDetails`、`updateStatus` |
-| `TicketDAO` | `insertBatch`、`findByOrder`、`updateStatusByOrder` |
-| `SeatOccupancyDAO` | `initializeForScreening`、`lockSeats`、`markSold`、`releaseByOrder` |
+| `OrderDAO` | `insert`、`findById`、`findByIdForUpdate`、`findByUser`、`markPaid`、`markRefunded` |
+| `TicketDAO` | `insertBatch`、`findByOrder`、`findByOrderForUpdate`、`updateStatusByOrder` |
+| `SeatOccupancyDAO` | `initializeForScreening`、`findAvailableSeatsForUpdate`、`lockSeats`、`markSoldByOrder`、`releaseByOrder` |
 | `BookingService` | `book(userId, screeningId, seatIds)`，一个事务 |
 | `RefundService` | `refund(orderId, userId)`，一个事务 |
 
