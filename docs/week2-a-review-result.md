@@ -2,7 +2,7 @@
 
 - 审核人：成员 A
 - 审核对象：成员 B 第二周交付，远程 `main` 提交 `ac774b0`
-- 审核依据：`week2-a-review-request.md` 8 项清单与 `schema-contract.md` v1.1
+- 审核依据：第二周 8 项审核清单与 `schema-contract.md` v1.1
 - 原始结论：8 项中 7 项通过，第 5 项需补充状态流转校验；整体通过
 
 ## A 确认通过的内容
