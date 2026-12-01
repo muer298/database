@@ -59,11 +59,9 @@ CinemaTicketSystem
 │   ├── schema-contract.md
 │   ├── schema-review-v1.1.md
 │   ├── booking-service-design.md
-│   ├── week2-a-review-request.md
 │   ├── week2-a-review-result.md
 │   ├── week2-b-delivery.md
 │   ├── week3-b-delivery.md
-│   ├── week3-a-review-request.md
 │   ├── er-diagram-v1.png
 │   ├── week1-handoff.md
 │   ├── week1-db-connection-success.jpg
@@ -92,11 +90,9 @@ CinemaTicketSystem
 - `docs/schema-contract.md`：A 与 B 共同遵守的数据库接口约定 v1.1。
 - `docs/schema-review-v1.1.md`：A 分支变更、联合审查修正和 MySQL 8.4 验收记录。
 - `docs/booking-service-design.md`：购票事务、并发锁座、回滚方案及第三周实现依据。
-- `docs/week2-a-review-request.md`：交给 A 的第二周最终审核清单和建议回复格式。
 - `docs/week2-a-review-result.md`：A 的审核结论、正式状态流转规则和 B 的收尾结果。
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
 - `docs/week3-b-delivery.md`：B 的第三周事务实现、并发测试和最终完成边界。
-- `docs/week3-a-review-request.md`：交给 A 的第三周最终业务审核清单。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
 - `docs/电影院票务预订管理系统_第1周综合报告.docx`：第一周完整报告和验收结论。
