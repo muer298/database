@@ -97,6 +97,15 @@ public class ScreeningDAO {
         }
     }
 
+    public boolean updateStatus(Connection connection, long id, ScreeningStatus status) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "UPDATE screenings SET screening_status=? WHERE screening_id=?")) {
+            statement.setString(1, status.name());
+            statement.setLong(2, id);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
     private Screening map(ResultSet result) throws SQLException {
         return new Screening(result.getLong("screening_id"), result.getLong("movie_id"),
                 result.getLong("hall_id"), result.getTimestamp("start_time").toLocalDateTime(),

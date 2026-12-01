@@ -41,9 +41,12 @@ public final class Main {
                         case "1" -> testConnection();
                         case "2" -> listMovies();
                         case "3" -> listScreenings(scanner);
-                        case "4" -> listAvailableSeats(scanner);
-                        case "5" -> addMovie(scanner);
-                        case "6" -> addScreening(scanner);
+                        case "4" -> showScreening(scanner);
+                        case "5" -> listAvailableSeats(scanner);
+                        case "6" -> addMovie(scanner);
+                        case "7" -> updateMovieStatus(scanner);
+                        case "8" -> addScreening(scanner);
+                        case "9" -> updateScreeningStatus(scanner);
                         case "0" -> { System.out.println("程序已退出。"); return; }
                         default -> System.out.println("无效选项，请重新输入。");
                     }
@@ -62,9 +65,12 @@ public final class Main {
         System.out.println("1. 测试 MySQL 数据库连接");
         System.out.println("2. 查看电影列表");
         System.out.println("3. 按电影和日期查询场次");
-        System.out.println("4. 查询场次可售座位");
-        System.out.println("5. 管理员新增电影");
-        System.out.println("6. 管理员新增场次");
+        System.out.println("4. 查询场次详情");
+        System.out.println("5. 查询场次可售座位");
+        System.out.println("6. 管理员新增电影");
+        System.out.println("7. 管理员修改电影状态");
+        System.out.println("8. 管理员新增场次");
+        System.out.println("9. 管理员修改场次状态");
         System.out.println("0. 退出");
         System.out.print("请选择：");
     }
@@ -122,6 +128,24 @@ public final class Main {
         }
     }
 
+    private static void showScreening(Scanner scanner) throws SQLException {
+        long id = readLong(scanner, "场次 ID：");
+        try (Connection connection = DBUtil.getConnection()) {
+            Screening screening = SCREENINGS.findById(connection, id).orElse(null);
+            if (screening == null) {
+                System.out.println("场次不存在。");
+                return;
+            }
+            System.out.printf("场次%d | 电影%d | 影厅%d%n", screening.id(),
+                    screening.movieId(), screening.hallId());
+            System.out.printf("时间：%s - %s%n", screening.startTime().format(DATE_TIME),
+                    screening.endTime().format(DATE_TIME));
+            System.out.printf("语言：%s | 字幕：%s | 票价：%s | 状态：%s%n",
+                    screening.languageVersion(), screening.subtitle(), screening.ticketPrice(),
+                    screening.status());
+        }
+    }
+
     private static void addMovie(Scanner scanner) throws SQLException {
         System.out.print("片名：");
         String title = require(scanner.nextLine(), "片名");
@@ -143,6 +167,15 @@ public final class Main {
         }
     }
 
+    private static void updateMovieStatus(Scanner scanner) throws SQLException {
+        long id = readLong(scanner, "电影 ID：");
+        MovieStatus status = readEnum(scanner, "新状态（UPCOMING/SHOWING/OFFLINE）：", MovieStatus.class);
+        try (Connection connection = DBUtil.getConnection()) {
+            System.out.println(MOVIES.updateStatus(connection, id, status)
+                    ? "电影状态修改成功。" : "电影不存在。");
+        }
+    }
+
     private static void addScreening(Scanner scanner) throws SQLException {
         long movieId = readLong(scanner, "电影 ID：");
         long hallId = readLong(scanner, "影厅 ID：");
@@ -153,6 +186,16 @@ public final class Main {
                 "ORIGINAL", "CHINESE", price, ScreeningStatus.SELLING);
         long id = new ScreeningService().schedule(screening);
         System.out.println("新增场次并初始化座位成功，ID=" + id);
+    }
+
+    private static void updateScreeningStatus(Scanner scanner) throws SQLException {
+        long id = readLong(scanner, "场次 ID：");
+        ScreeningStatus status = readEnum(scanner,
+                "新状态（SCHEDULED/SELLING/ENDED/CANCELLED）：", ScreeningStatus.class);
+        try (Connection connection = DBUtil.getConnection()) {
+            System.out.println(SCREENINGS.updateStatus(connection, id, status)
+                    ? "场次状态修改成功。" : "场次不存在。");
+        }
     }
 
     private static long readLong(Scanner scanner, String prompt) {
@@ -192,6 +235,15 @@ public final class Main {
             return LocalDateTime.parse(scanner.nextLine().trim(), DATE_TIME);
         } catch (DateTimeParseException error) {
             throw new IllegalArgumentException("时间格式应为 yyyy-MM-dd HH:mm");
+        }
+    }
+
+    private static <E extends Enum<E>> E readEnum(Scanner scanner, String prompt, Class<E> enumType) {
+        System.out.print(prompt);
+        try {
+            return Enum.valueOf(enumType, scanner.nextLine().trim().toUpperCase());
+        } catch (IllegalArgumentException error) {
+            throw new IllegalArgumentException("状态值不在允许范围内");
         }
     }
 

@@ -66,6 +66,13 @@ class CoreDaoIntegrationTest {
                     null, null, MovieStatus.UPCOMING);
             long id = dao.create(connection, movie);
             assertEquals("DAO集成测试电影", dao.findById(connection, id).orElseThrow().title());
+            Movie updated = new Movie(id, movie.title(), "修改后的导演", movie.actors(), movie.genre(),
+                    movie.durationMinutes(), movie.releaseDate(), movie.basePrice(), movie.synopsis(),
+                    movie.posterUrl(), MovieStatus.SHOWING);
+            assertTrue(dao.update(connection, updated));
+            assertEquals("修改后的导演", dao.findById(connection, id).orElseThrow().director());
+            assertTrue(dao.updateStatus(connection, id, MovieStatus.OFFLINE));
+            assertEquals(MovieStatus.OFFLINE, dao.findById(connection, id).orElseThrow().showingStatus());
             assertThrows(SQLException.class, () -> dao.create(connection, movie));
         }
     }
@@ -75,6 +82,7 @@ class CoreDaoIntegrationTest {
         ScreeningDAO screenings = new ScreeningDAO();
         SeatDAO seats = new SeatDAO();
         try (Connection connection = DBUtil.getConnection()) {
+            assertFalse(screenings.findById(connection, 999_999).isPresent());
             assertTrue(screenings.hasTimeConflict(connection, 1,
                     LocalDateTime.of(2026, 11, 24, 11, 0),
                     LocalDateTime.of(2026, 11, 24, 13, 0), null));
@@ -122,6 +130,10 @@ class CoreDaoIntegrationTest {
         long screeningId = new ScreeningService().schedule(valid);
         try (Connection connection = DBUtil.getConnection()) {
             assertEquals(10, new SeatDAO().listAvailableByScreening(connection, screeningId).size());
+            ScreeningDAO dao = new ScreeningDAO();
+            assertTrue(dao.updateStatus(connection, screeningId, ScreeningStatus.CANCELLED));
+            assertEquals(ScreeningStatus.CANCELLED,
+                    dao.findById(connection, screeningId).orElseThrow().status());
         }
 
         Screening invalid = new Screening(0, 999_999, 1,
