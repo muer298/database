@@ -50,6 +50,16 @@ public class ScreeningDAO {
         }
     }
 
+    public Optional<Screening> findByIdForUpdate(Connection connection, long id) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "SELECT * FROM screenings WHERE screening_id=? FOR UPDATE")) {
+            statement.setLong(1, id);
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next() ? Optional.of(map(result)) : Optional.empty();
+            }
+        }
+    }
+
     public List<Screening> listByMovieAndDate(Connection connection, long movieId, LocalDate date)
             throws SQLException {
         String sql = """

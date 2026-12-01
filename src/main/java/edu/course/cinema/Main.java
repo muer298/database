@@ -1,14 +1,20 @@
 package edu.course.cinema;
 
 import edu.course.cinema.dao.MovieDAO;
+import edu.course.cinema.dao.OrderDAO;
 import edu.course.cinema.dao.ScreeningDAO;
 import edu.course.cinema.dao.SeatDAO;
 import edu.course.cinema.model.Movie;
 import edu.course.cinema.model.MovieStatus;
+import edu.course.cinema.model.Order;
 import edu.course.cinema.model.Screening;
 import edu.course.cinema.model.ScreeningStatus;
 import edu.course.cinema.model.Seat;
+import edu.course.cinema.service.BookingResult;
+import edu.course.cinema.service.BookingService;
 import edu.course.cinema.service.MovieService;
+import edu.course.cinema.service.RefundResult;
+import edu.course.cinema.service.RefundService;
 import edu.course.cinema.service.ScreeningService;
 import edu.course.cinema.util.DBUtil;
 
@@ -21,6 +27,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Arrays;
 import java.util.Scanner;
 
 /** Week 2 command-line client for core movie, screening, and seat operations. */
@@ -28,8 +35,11 @@ public final class Main {
     private static final MovieDAO MOVIES = new MovieDAO();
     private static final ScreeningDAO SCREENINGS = new ScreeningDAO();
     private static final SeatDAO SEATS = new SeatDAO();
+    private static final OrderDAO ORDERS = new OrderDAO();
     private static final MovieService MOVIE_SERVICE = new MovieService();
     private static final ScreeningService SCREENING_SERVICE = new ScreeningService();
+    private static final BookingService BOOKING_SERVICE = new BookingService();
+    private static final RefundService REFUND_SERVICE = new RefundService();
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     private Main() { }
@@ -50,6 +60,9 @@ public final class Main {
                         case "7" -> updateMovieStatus(scanner);
                         case "8" -> addScreening(scanner);
                         case "9" -> updateScreeningStatus(scanner);
+                        case "10" -> bookTickets(scanner);
+                        case "11" -> refundOrder(scanner);
+                        case "12" -> listUserOrders(scanner);
                         case "0" -> { System.out.println("程序已退出。"); return; }
                         default -> System.out.println("无效选项，请重新输入。");
                     }
@@ -64,7 +77,7 @@ public final class Main {
     }
 
     private static void printMenu() {
-        System.out.println("\n=== 电影院票务预订管理系统（第 2 周） ===");
+        System.out.println("\n=== 电影院票务预订管理系统（第 3 周最终版） ===");
         System.out.println("1. 测试 MySQL 数据库连接");
         System.out.println("2. 查看电影列表");
         System.out.println("3. 按电影和日期查询场次");
@@ -74,6 +87,9 @@ public final class Main {
         System.out.println("7. 管理员修改电影状态");
         System.out.println("8. 管理员新增场次");
         System.out.println("9. 管理员修改场次状态");
+        System.out.println("10. 用户购票");
+        System.out.println("11. 用户整单退票");
+        System.out.println("12. 查询用户订单");
         System.out.println("0. 退出");
         System.out.print("请选择：");
     }
@@ -197,6 +213,40 @@ public final class Main {
                 ? "场次状态修改成功。" : "场次不存在。");
     }
 
+    private static void bookTickets(Scanner scanner) throws SQLException {
+        long userId = readLong(scanner, "用户 ID：");
+        long screeningId = readLong(scanner, "场次 ID：");
+        System.out.print("座位 ID（多个用英文逗号分隔）：");
+        List<Long> seatIds = readIdList(scanner.nextLine());
+        BookingResult result = BOOKING_SERVICE.book(userId, screeningId, seatIds);
+        System.out.printf("购票成功：订单%s，金额%s，票号%s%n", result.orderNumber(),
+                result.totalAmount(), String.join(",", result.ticketNumbers()));
+    }
+
+    private static void refundOrder(Scanner scanner) throws SQLException {
+        long userId = readLong(scanner, "用户 ID：");
+        long orderId = readLong(scanner, "订单 ID：");
+        RefundResult result = REFUND_SERVICE.refund(orderId, userId);
+        System.out.printf("退票成功：订单%d，退票%d张，退款金额%s%n", result.orderId(),
+                result.refundedTickets(), result.refundedAmount());
+    }
+
+    private static void listUserOrders(Scanner scanner) throws SQLException {
+        long userId = readLong(scanner, "用户 ID：");
+        try (Connection connection = DBUtil.getConnection()) {
+            List<Order> orders = ORDERS.findByUser(connection, userId);
+            if (orders.isEmpty()) {
+                System.out.println("该用户暂无订单。");
+                return;
+            }
+            for (Order order : orders) {
+                System.out.printf("订单%d | %s | 场次%d | %s | %s | 下单时间%s%n",
+                        order.id(), order.orderNumber(), order.screeningId(), order.totalAmount(),
+                        order.status(), order.orderedAt().format(DATE_TIME));
+            }
+        }
+    }
+
     private static long readLong(Scanner scanner, String prompt) {
         System.out.print(prompt);
         try {
@@ -243,6 +293,18 @@ public final class Main {
             return Enum.valueOf(enumType, scanner.nextLine().trim().toUpperCase());
         } catch (IllegalArgumentException error) {
             throw new IllegalArgumentException("状态值不在允许范围内");
+        }
+    }
+
+    private static List<Long> readIdList(String input) {
+        if (input == null || input.isBlank()) throw new IllegalArgumentException("座位 ID 不能为空");
+        try {
+            return Arrays.stream(input.split(","))
+                    .map(String::trim)
+                    .map(Long::parseLong)
+                    .toList();
+        } catch (NumberFormatException error) {
+            throw new IllegalArgumentException("座位 ID 必须是用英文逗号分隔的整数");
         }
     }
 

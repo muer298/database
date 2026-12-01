@@ -17,6 +17,10 @@ public class UserDAO {
         return findOne(connection, "SELECT * FROM users WHERE user_id = ?", id);
     }
 
+    public Optional<User> findByIdForUpdate(Connection connection, long id) throws SQLException {
+        return findOne(connection, "SELECT * FROM users WHERE user_id = ? FOR UPDATE", id);
+    }
+
     public Optional<User> findByUsername(Connection connection, String username) throws SQLException {
         return findOne(connection, "SELECT * FROM users WHERE username = ?", username);
     }

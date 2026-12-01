@@ -2,7 +2,7 @@
 
 这是电影院票务预订管理系统课程项目的协作仓库。当前数据库契约为 **v1.1 最终版**，已经把成员 A 的需求分析、E-R 设计和关系模式，与成员 B 的 Java、Maven、JDBC 项目整合到同一份可执行项目中。
 
-当前已经完成数据库设计定稿、建表与测试数据脚本，以及第二周 Java 实体、核心 DAO、场次初始化事务和命令行查询。完整购票和退票事务仍未实现，不应把它们作为已完成功能展示。
+当前已经完成三周计划内的数据库设计、Java/JDBC 核心 DAO、场次维护、原子购票、并发锁座和整单退票事务。后续仅剩成员 A 最终业务审核、课程报告/截图整理与演示验收，不再新增计划外功能。
 
 ## 成员分工
 
@@ -62,6 +62,8 @@ CinemaTicketSystem
 │   ├── week2-a-review-request.md
 │   ├── week2-a-review-result.md
 │   ├── week2-b-delivery.md
+│   ├── week3-b-delivery.md
+│   ├── week3-a-review-request.md
 │   ├── er-diagram-v1.png
 │   ├── week1-handoff.md
 │   ├── week1-db-connection-success.jpg
@@ -89,10 +91,12 @@ CinemaTicketSystem
 
 - `docs/schema-contract.md`：A 与 B 共同遵守的数据库接口约定 v1.1。
 - `docs/schema-review-v1.1.md`：A 分支变更、联合审查修正和 MySQL 8.4 验收记录。
-- `docs/booking-service-design.md`：第三周购票事务、并发锁座和回滚方案的第二周设计稿。
+- `docs/booking-service-design.md`：购票事务、并发锁座、回滚方案及第三周实现依据。
 - `docs/week2-a-review-request.md`：交给 A 的第二周最终审核清单和建议回复格式。
 - `docs/week2-a-review-result.md`：A 的审核结论、正式状态流转规则和 B 的收尾结果。
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
+- `docs/week3-b-delivery.md`：B 的第三周事务实现、并发测试和最终完成边界。
+- `docs/week3-a-review-request.md`：交给 A 的第三周最终业务审核清单。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
 - `docs/电影院票务预订管理系统_第1周综合报告.docx`：第一周完整报告和验收结论。
@@ -201,7 +205,7 @@ mvn clean compile exec:java
 - [x] MySQL 8.4 集成测试覆盖正常路径、空结果、唯一约束、外键失败、时间冲突和可售座位。
 - [x] 完成 `BookingService` 事务边界、条件锁座、回滚、死锁重试和并发测试方案设计。
 - [x] 按 A 审核意见完成电影、场次状态流转白名单及并发条件更新校验。
-- [ ] 完整的购票、支付、退票与并发锁座留到后续周次实现。
+- [x] 完整购票、支付状态、退票与并发锁座已在第三周实现并通过集成测试。
 
 ### 成员 A
 
@@ -243,6 +247,18 @@ mvn clean test
 ```
 
 未设置 `CINEMA_RUN_DB_TESTS=true` 时，数据库集成测试会跳过，普通编译仍可执行。
+
+## 第 3 周任务与完成情况
+
+- [x] 完成 `Order`、`Ticket`、`SeatOccupancy` 实体及订单、票、占用状态枚举。
+- [x] 完成 `OrderDAO`、`TicketDAO`、完整 `SeatOccupancyDAO`。
+- [x] 完成原子购票事务：用户/场次校验、升序锁座、订单、出票、售出与支付。
+- [x] 完成并发控制：条件更新、影响行数校验、死锁/锁等待有限重试。
+- [x] 完成整单退票事务：所有权、订单、票状态和开场时间校验，原子退票并释放座位。
+- [x] 命令行支持购票、整单退票和查询用户订单。
+- [x] MySQL 8.4 下共 9 项集成测试通过，包含两连接并发抢同一座位测试。
+
+当前仓库只定义第 1～3 周开发计划。第三周完成后，B 的计划内编码任务结束；最终提交前仍应完成 A 的业务复核、运行截图、报告整理和课堂演示。
 
 ## Git 协作建议
 
