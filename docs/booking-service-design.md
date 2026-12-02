@@ -8,7 +8,7 @@
 BookingResult book(long userId, long screeningId, List<Long> seatIds)
 ```
 
-输入座位 ID 必须非空、去重并按升序排序。返回订单 ID、订单号、总金额和票号列表。业务校验失败抛出明确的业务异常；SQL 异常保留原因为上层日志使用。
+输入座位 ID 必须非空；请求包含重复座位时直接拒绝，通过校验后按升序排序。返回订单 ID、订单号、总金额和票号列表。业务校验失败抛出明确的业务异常；SQL 异常保留原因为上层日志使用。
 
 ## 2. 原子购票事务
 
@@ -18,7 +18,7 @@ BookingResult book(long userId, long screeningId, List<Long> seatIds)
 2. 查询用户并确认 `account_status=NORMAL`。
 3. 查询场次并确认 `screening_status=SELLING` 且开场时间晚于当前数据库时间。
 4. 将 seatIds 排序后，使用 `SELECT ... FOR UPDATE` 锁定对应 `seat_occupancies`；同时连接 `seats`，确认座位属于场次影厅、物理状态为 `ENABLED`、占用状态全部为 `AVAILABLE`。
-5. 校验实际返回行数等于去重后的请求座位数；任何缺失或不可售座位都使整个事务回滚。
+5. 校验实际返回行数等于已确认无重复的请求座位数；任何缺失或不可售座位都使整个事务回滚。
 6. 插入 `PENDING` 订单，金额为“场次成交价 × 座位数”，读取数据库生成的订单 ID。
 7. 条件更新占用记录：仅把仍为 `AVAILABLE` 的目标座位改为 `LOCKED`，写入 `order_id`、`locked_at` 和 `lock_expires_at`。更新行数必须等于座位数。
 8. 批量插入电影票，排号、列号从本事务锁定时读取的 `seats` 记录复制为历史快照，成交价使用场次当前票价。
@@ -64,4 +64,4 @@ WHERE screening_id = ?
 
 ## 6. 与退票的边界
 
-`BookingService` 不负责退票。`RefundService` 后续必须单独锁定订单、票和占用记录，校验订单为 `PAID`、全部票为 `VALID` 且尚未开场，再原子执行订单 `REFUNDED`、票 `REFUNDED`、座位恢复 `AVAILABLE` 并清空当前 `order_id`。
+`BookingService` 不负责退票。已实现的 `RefundService` 会单独锁定订单、票和占用记录，校验订单为 `PAID`、全部票为 `VALID` 且尚未开场，再原子执行订单 `REFUNDED`、票 `REFUNDED`、座位恢复 `AVAILABLE` 并清空当前 `order_id`。退票失败时完整回滚，当前不自动重试。
