@@ -93,12 +93,14 @@ CinemaTicketSystem
 - `docs/week2-a-review-result.md`：A 的审核结论、正式状态流转规则和 B 的收尾结果。
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
 - `docs/week3-b-delivery.md`：B 的第三周事务实现、并发测试和最终完成边界。
+- `docs/week3-a-verification.md`：A 的第三周业务复核结论、16 项 SQL 验证设计与实跑记录。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
 - `docs/电影院票务预订管理系统_第1周综合报告.docx`：第一周完整报告和验收结论。
 - `sql/create_tables.sql`：创建数据库、8 张表、索引、外键和检查约束。
 - `sql/insert_data.sql`：用于独立空测试库的完整测试数据，每张核心表不少于 10 条记录。
 - `sql/query.sql`：8 条查询（单表、连接、分组、嵌套和综合查询，第二周新增）。
+- `sql/verify_transactions.sql`：第三周 16 项事务约束验证，写入验证全部回滚，不污染测试数据。
 - `src/main/java`：B 负责的 Java/JDBC 工程。
 - `src/test/java`：B 的 JDBC 集成测试，需显式指定独立测试库后运行。
 - `docs/week1-db-connection-success.jpg`：Java 连接 MySQL 成功的验收记录。
@@ -254,7 +256,13 @@ mvn clean test
 - [x] 命令行支持购票、整单退票和查询用户订单。
 - [x] MySQL 8.4 下共 9 项集成测试通过，包含两连接并发抢同一座位测试。
 
-当前仓库只定义第 1～3 周开发计划。第三周完成后，B 的计划内编码任务结束；最终提交前仍应完成 A 的业务复核、运行截图、报告整理和课堂演示。
+### 成员 A 第三周完成情况
+
+- [x] 协助检查座位占用唯一约束、外键与查询一致性，三项均通过且无需改动表结构（见 `docs/week3-a-verification.md`）。
+- [x] 编写 `sql/verify_transactions.sql`，以 16 项 SQL 验证覆盖重复购票、非法数据、整单回滚、业务闭环与票房/上座率口径。
+- [x] 验证脚本写入操作全部事务回滚，可重复执行；结果统一输出 PASS/FAIL 汇总，供截图验收。
+
+当前仓库只定义第 1～3 周开发计划。第三周完成后，B 的计划内编码任务结束；最终提交前仍应完成运行截图、报告整理和课堂演示。
 
 ## Git 协作建议
 
