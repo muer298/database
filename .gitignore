@@ -3,3 +3,8 @@ target/
 *.iml
 .DS_Store
 .env
+submission/
+tmp/
+output/
+__pycache__/
+*.pyc
