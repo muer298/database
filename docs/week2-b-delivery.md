@@ -26,10 +26,10 @@
 
 测试类：`src/test/java/edu/course/cinema/dao/CoreDaoIntegrationTest.java`。
 
-## 尚未实现
+## 第二周结束时的边界（第三周进展已补充）
 
-- `OrderDAO`、`TicketDAO` 和完整 `SeatOccupancyDAO` 写操作。
-- 购票、支付、并发锁座、锁超时释放与整单退票事务。
-- 登录鉴权和根据用户角色隐藏管理员菜单。
+- 第二周尚未实现的 `OrderDAO`、`TicketDAO` 和完整 `SeatOccupancyDAO` 写操作，现已在第三周完成。
+- 第二周尚未实现的购票、支付状态、并发锁座与整单退票事务，现已在第三周完成并通过测试。
+- 登录鉴权和根据用户角色隐藏管理员菜单不属于当前三周课程范围。
 
-以上内容属于后续周次；第二周不得把占位的购票、退票服务作为已完成功能展示。
+本文件保留第二周阶段记录；项目最终完成状态以 `week3-b-delivery.md` 和 README 为准。
