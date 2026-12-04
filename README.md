@@ -2,7 +2,7 @@
 
 这是电影院票务预订管理系统课程项目的协作仓库。当前数据库契约为 **v1.1 最终版**，已经把成员 A 的需求分析、E-R 设计和关系模式，与成员 B 的 Java、Maven、JDBC 项目整合到同一份可执行项目中。
 
-当前已经完成三周计划内的数据库设计、Java/JDBC 核心 DAO、场次维护、原子购票、并发锁座和整单退票事务。成员 A 的最终业务审核及 16 项 SQL 验证均已通过；后续仅剩课程报告整理与课堂演示验收，不再新增计划外功能。
+当前已经完成三周计划内的数据库设计、Java/JDBC 核心 DAO、场次维护、原子购票、并发锁座和整单退票事务。成员 A 的最终业务审核及 16 项 SQL 验证均已通过；第四周的报告汇总、AI 人工修正记录、测试用例汇总和一致性核对已完成，材料齐备，可打包提交与课堂演示，不再新增计划外功能。
 
 ## 成员分工
 
@@ -62,6 +62,11 @@ CinemaTicketSystem
 │   ├── week2-a-review-result.md
 │   ├── week2-b-delivery.md
 │   ├── week3-b-delivery.md
+│   ├── week3-a-verification.md
+│   ├── week3-verification-result.png
+│   ├── week4-a-final-summary.md
+│   ├── ai-assistance-corrections.md
+│   ├── test-cases-summary.md
 │   ├── er-diagram-v1.png
 │   ├── week1-handoff.md
 │   ├── week1-db-connection-success.jpg
@@ -94,6 +99,10 @@ CinemaTicketSystem
 - `docs/week2-b-delivery.md`：B 的第二周 Java/JDBC 实现范围、测试结果与后续边界。
 - `docs/week3-b-delivery.md`：B 的第三周事务实现、并发测试和最终完成边界。
 - `docs/week3-a-verification.md`：A 的第三周业务复核结论、16 项 SQL 验证设计与实跑记录。
+- `docs/week3-verification-result.png`：16 项 SQL 验证实跑汇总截图（16/16 PASS）。
+- `docs/week4-a-final-summary.md`：第四周材料汇总、需求→概念→逻辑→实现追溯链与报告/代码一致性核对结论。
+- `docs/ai-assistance-corrections.md`：4 个真实 AI 错误与人工修正全过程（满足至少 2 个记录要求）。
+- `docs/test-cases-summary.md`：25 项统一编号测试用例汇总（A 16 项 SQL + B 9 项 Java，满足至少 10 项要求）。
 - `docs/er-diagram-v1.png`：修订后的 8 表 E-R 图。
 - `docs/关系模式与规范化分析.md` / `.docx`：8 张表关系模式、函数依赖、3NF 判定与规范化边界（第二周定稿）。
 - `docs/电影院票务预订管理系统_第1周综合报告.docx`：第一周完整报告和验收结论。
@@ -262,7 +271,7 @@ mvn clean test
 - [x] 编写 `sql/verify_transactions.sql`，以 16 项 SQL 验证覆盖重复购票、非法数据、整单回滚、业务闭环与票房/上座率口径。
 - [x] 验证脚本写入操作全部事务回滚，可重复执行；结果统一输出 PASS/FAIL 汇总，供截图验收。
 
-当前仓库只定义第 1～3 周开发计划。第三周完成后，B 的计划内编码任务结束；最终提交前仍应完成运行截图、报告整理和课堂演示。
+仓库开发计划为第 1～3 周；第 4 周为测试、纠错与提交，不再新增计划外功能。B 已确认不再修改源码，A 的材料汇总、AI 修正记录、测试用例汇总和一致性核对均已完成（见 `docs/week4-a-final-summary.md`），仓库材料可打包提交并进入课堂演示。
 
 ## Git 协作建议
 
