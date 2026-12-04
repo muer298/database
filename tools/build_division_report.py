@@ -167,8 +167,8 @@ def build() -> None:
             ["课程项目", "大模型辅助数据库设计与 JDBC 编程"],
             ["项目名称", "电影院票务预订管理系统"],
             ["协作仓库", "https://github.com/muer298/database"],
-            ["最终基线", "main 分支，数据库契约 v1.1，三周计划内任务全部完成"],
-            ["完成日期", "2026 年 12 月 2 日"],
+            ["最终基线", "main 分支，数据库契约 v1.1，第 1～4 周开发、测试、纠错与提交任务全部完成"],
+            ["完成日期", "2026 年 12 月 4 日"],
         ],
         [3.3, 12.8],
     )
@@ -178,7 +178,7 @@ def build() -> None:
         doc,
         ["角色", "姓名", "学号", "主要负责模块"],
         [
-            ["成员 A", "张云霞", "2024302111305", "需求分析、E-R 设计、关系模式、SQL、业务规则与数据库验证"],
+            ["成员 A", "张云霞", "2024302111305", "需求分析、E-R 设计、关系模式、SQL、业务规则、AI 纠错与数据库验证"],
             ["成员 B", "马嘉悦", "2024302111042", "Java/JDBC、DAO、Service、事务、命令行入口与集成测试"],
         ],
         [2.0, 2.4, 3.4, 8.3],
@@ -196,6 +196,7 @@ def build() -> None:
     add_bullet(doc, "完成 B 第二周交付审核，按 8 项清单核对实体映射、排片冲突、座位初始化、状态流转、可售座位和购票设计，并给出状态流转白名单。")
     add_bullet(doc, "第三周编写 verify_transactions.sql，以 16 项 SQL 验证唯一约束、外键、CHECK、事务回滚、购票与退票闭环；实跑结果 16/16 PASS。")
     add_bullet(doc, "最终审核 B 的 12 项购票/退票业务规则，确认用户、场次、座位、订单金额、并发抢座、整单回滚、退票历史和范围边界均通过。")
+    add_bullet(doc, "第四周汇总 4 个真实 AI 错误及人工修正过程，统一整理 A 的 16 项 SQL 验证与 B 的 9 项 Java 集成测试为 TC-01～TC-25，并完成报告、SQL 与 Java 源码一致性核对。")
 
     doc.add_heading("三、成员 B 完成内容", level=1)
     add_bullet(doc, "搭建 Java 17 Maven 项目，配置 MySQL Connector/J 8.4.0，完成 DBUtil 环境变量连接、Main 命令行入口及数据库连接验收。")
@@ -215,6 +216,7 @@ def build() -> None:
             ["第二周 Java/JDBC", "B 实现，A 审核", "8 项中 7 项直接通过；状态流转规则补充后全部关闭"],
             ["第三周购票与退票", "B 实现，A 审核", "12 项业务规则全部通过，无需返工"],
             ["数据库事务验证", "A 编写，B 对照 Java 结果", "SQL 16/16 PASS；Java 集成测试 9 项通过"],
+            ["第四周测试与提交", "A 汇总，B 复核并打包", "4 个 AI 纠错记录、25 项测试用例及一致性核对齐备"],
         ],
         [4.0, 4.0, 8.1],
     )
@@ -227,6 +229,7 @@ def build() -> None:
             ["A", "需求、E-R 与规范化", "docs/er-diagram-v1.png；docs/关系模式与规范化分析.*"],
             ["A", "数据库定义与验证", "sql/create_tables.sql；insert_data.sql；query.sql；verify_transactions.sql"],
             ["A", "业务审核", "docs/week2-a-review-result.md；docs/week3-a-verification.md"],
+            ["A", "第四周纠错与汇总", "docs/ai-assistance-corrections.md；test-cases-summary.md；week4-a-final-summary.md"],
             ["B", "Java/JDBC 与 DAO", "pom.xml；src/main/java/.../model；src/main/java/.../dao"],
             ["B", "业务事务服务", "BookingService.java；RefundService.java；ScreeningService.java"],
             ["B", "入口与自动化测试", "Main.java；CoreDaoIntegrationTest；BookingRefundIntegrationTest"],
@@ -237,13 +240,13 @@ def build() -> None:
 
     doc.add_heading("六、最终验收结论", level=1)
     add_bullet(doc, "项目包含 Maven 配置、Java 源码、数据库脚本、测试源码、设计文档和运行/验证截图，可直接导入 IntelliJ IDEA。")
-    add_bullet(doc, "main 分支已完成三周计划内全部任务；普通 Maven 测试通过，MySQL 8.4 环境下 9 项 Java 集成测试和 16 项 SQL 验证均已通过。")
+    add_bullet(doc, "main 分支已完成第 1～4 周全部计划内任务；普通 Maven 测试通过，MySQL 8.4 环境下 9 项 Java 集成测试和 16 项 SQL 验证均已通过。")
     add_bullet(doc, "最终提交包已排除 .git、.idea、target、.env、数据库密码和操作系统临时文件，保留复现所需的源码、脚本与说明。")
 
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(14)
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    run = p.add_run("成员 A：张云霞    成员 B：马嘉悦\n2026 年 12 月 2 日")
+    run = p.add_run("成员 A：张云霞    成员 B：马嘉悦\n2026 年 12 月 4 日")
     run.bold = True
 
     doc.core_properties.title = "电影院票务预订管理系统课程大作业成员分工说明"

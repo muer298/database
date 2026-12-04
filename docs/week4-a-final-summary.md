@@ -11,8 +11,8 @@
 
 | 类别 | 材料 | 仓库路径 | 状态 |
 |---|---|---|---|
-| 需求分析 | 业务需求、角色操作、14 条 BR 规则、需求分类 | `docs/电影院票务预订管理系统_第1周综合报告.docx`；源稿在 WorkBuddy 目录 | ✅ 已交付 |
-| 概念设计 | 8 实体属性、联系类型与基数、E-R 图 | `docs/er-diagram-v1.png`；实体属性表源稿在 WorkBuddy 目录 | ✅ 已交付 |
+| 需求分析 | 业务需求、角色操作、14 条 BR 规则、需求分类 | `docs/电影院票务预订管理系统_第1周综合报告.docx` | ✅ 已交付 |
+| 概念设计 | 8 实体属性、联系类型与基数、E-R 图 | `docs/er-diagram-v1.png`；`docs/电影院票务预订管理系统_第1周综合报告.docx` | ✅ 已交付 |
 | 逻辑设计 | 8 张关系模式、函数依赖、3NF 判定、无损连接与保持依赖 | `docs/关系模式与规范化分析.md` / `.docx` | ✅ 已交付 |
 | 数据库契约 | v1.1 字段、状态、约束、接口约定 | `docs/schema-contract.md`、`docs/schema-review-v1.1.md` | ✅ 已交付 |
 | SQL 脚本 | 建表、测试数据、8 条查询、16 项事务验证 | `sql/create_tables.sql`、`insert_data.sql`、`query.sql`、`verify_transactions.sql` | ✅ 已交付 |
@@ -59,7 +59,7 @@
 
 | 问题 | 位置 | 处理 | 状态 |
 |---|---|---|---|
-| 第一周 AI 辅助过程记录中仍写「`seat_occupancies` 主键为占用ID + (场次ID,座位ID) 唯一约束」，与最终 v1.1 复合主键不一致 | `AI辅助过程记录_第一周_src.md` 及对应 docx | 改为「初稿设想 + v1.1 最终定为复合主键 `(screening_id, seat_id)`」的对照表述；仓库汇总版 `docs/ai-assistance-corrections.md` 已按最终口径重写 | ✅ 已修正 |
+| 第一周 AI 辅助过程原始记录中曾写「`seat_occupancies` 主键为占用ID + (场次ID,座位ID) 唯一约束」，与最终 v1.1 复合主键不一致 | 第一周 AI 辅助过程原始记录 | 改为「初稿设想 + v1.1 最终定为复合主键 `(screening_id, seat_id)`」的对照表述；仓库汇总版 `docs/ai-assistance-corrections.md` 已按最终口径重写 | ✅ 已修正 |
 
 **核对结论：除上述一处历史表述外，全部文档、SQL 与 Java 代码口径一致，无需修改数据库契约或源码。**
 

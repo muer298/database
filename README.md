@@ -77,17 +77,21 @@ CinemaTicketSystem
 │   ├── README.md
 │   ├── create_tables.sql
 │   ├── insert_data.sql
-│   └── query.sql
+│   ├── query.sql
+│   └── verify_transactions.sql
 ├── src/main/java/edu/course/cinema
 │   ├── Main.java
 │   ├── util/DBUtil.java
 │   ├── model
 │   ├── dao
 │   └── service
-├── src/test/java/edu/course/cinema/dao
-│   └── CoreDaoIntegrationTest.java
+├── src/test/java/edu/course/cinema
+│   ├── dao/CoreDaoIntegrationTest.java
+│   └── service/BookingRefundIntegrationTest.java
 └── tools
-    └── build_week1_report.py
+    ├── build_week1_report.py
+    ├── build_division_report.py
+    └── build_submission_package.py
 ```
 
 主要文件说明：
